@@ -77,3 +77,47 @@ describe('memory rate limiter', () => {
     expect((await rl.check('ip')).allowed).toBe(true)
   })
 })
+
+import { createSupabaseRateLimiter } from '@/lib/auth/supabase-rate-limit'
+
+function fakeAttemptsDb() {
+  const rows: { ip: string; at: string }[] = []
+  return {
+    rows,
+    from(table: string) {
+      expect(table).toBe('login_attempts')
+      const f: { ip?: string; gt?: string; lt?: string } = {}
+      let op = 'select'
+      const q: any = {
+        select: () => q,
+        insert: (r: any) => ((op = 'insert'), rows.push(r), q),
+        delete: () => ((op = 'delete'), q),
+        eq: (_k: string, v: string) => ((f.ip = v), q),
+        gt: (_k: string, v: string) => ((f.gt = v), q),
+        lt: (_k: string, v: string) => ((f.lt = v), q),
+        order: () => q,
+        then: (res: any) => {
+          const hit = rows.filter((r) => (!f.ip || r.ip === f.ip) && (!f.gt || r.at > f.gt) && (!f.lt || r.at < f.lt))
+          if (op === 'delete') hit.forEach((r) => rows.splice(rows.indexOf(r), 1))
+          return Promise.resolve({ data: op === 'select' ? hit.sort((a, b) => a.at.localeCompare(b.at)) : null, error: null }).then(res)
+        },
+      }
+      return q
+    },
+  }
+}
+
+describe('supabase rate limiter', () => {
+  it('bloquea tras 5 fallos dentro de la ventana y reset libera', async () => {
+    let now = Date.parse('2026-12-14T12:00:00Z')
+    const db = fakeAttemptsDb()
+    const rl = createSupabaseRateLimiter(db as any, { now: () => now })
+    for (let i = 0; i < 5; i++) await rl.fail('9.9.9.9')
+    expect((await rl.check('9.9.9.9')).allowed).toBe(false)
+    now += 15 * 60 * 1000 + 1000
+    expect((await rl.check('9.9.9.9')).allowed).toBe(true)
+    now -= 15 * 60 * 1000 + 1000
+    await rl.reset('9.9.9.9')
+    expect((await rl.check('9.9.9.9')).allowed).toBe(true)
+  })
+})
