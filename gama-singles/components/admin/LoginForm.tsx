@@ -71,7 +71,8 @@ export function LoginForm() {
             type="button"
             className="input-action"
             onClick={() => setShow((s) => !s)}
-            aria-pressed={show}
+            aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-controls="password"
           >
             {show ? 'Ocultar' : 'Mostrar'}
           </button>

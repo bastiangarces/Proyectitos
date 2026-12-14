@@ -271,7 +271,7 @@ html:has(.admin-header) {
 .input-prefix {
   width: 100%;
   min-height: 52px;
-  border: 2px solid var(--crema-3);
+  border: 2px solid var(--linea-control);
   background: #fff;
   border-radius: var(--radio-control);
   font-size: 1rem;

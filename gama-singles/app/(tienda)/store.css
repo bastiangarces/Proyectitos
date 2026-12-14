@@ -94,7 +94,7 @@
 .sort select {
   width: 100%;
   min-height: 48px;
-  border: 2px solid transparent;
+  border: 2px solid var(--linea-control);
   background: var(--crema-2);
   border-radius: 999px;
   font-size: 1rem; /* 16px: iOS no hace zoom al enfocar */
@@ -679,8 +679,9 @@
   font-weight: 600;
 }
 .footer-links a {
-  display: inline-block;
-  padding-block: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .footer-legal {
   padding-top: 1.5rem;

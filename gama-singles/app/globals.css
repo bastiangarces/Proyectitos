@@ -4,6 +4,8 @@
   --crema: #f4f3ee;
   --crema-2: #eae8e0;
   --crema-3: #dedbd0;
+  /* Borde de campos de texto: 3,2:1 sobre crema y 3,5:1 sobre blanco (WCAG 1.4.11). */
+  --linea-control: #85879b;
   --tinta: #1b1f3c;
   --tinta-2: #4a4d66;
   --tinta-3: #2a2f55;
