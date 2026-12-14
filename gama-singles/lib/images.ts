@@ -24,7 +24,7 @@ export function sniffImageType(buf: Buffer): ImageKind | null {
 async function heicToJpeg(buf: Buffer): Promise<Buffer> {
   const { default: convert } = await import('heic-convert')
   const out = await convert({ buffer: buf, format: 'JPEG', quality: 0.92 })
-  return Buffer.from(out)
+  return Buffer.from(out as Uint8Array)
 }
 
 /**
