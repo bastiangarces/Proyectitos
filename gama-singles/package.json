@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit",
     "hash-password": "node scripts/hash-password.mjs",
     "seed:demo": "node scripts/seed-demo.mjs",
-    "e2e": "node tests/e2e/flow.mjs",
-    "screens": "node tests/e2e/screens.mjs"
+    "e2e": "node tests/e2e/flow.cjs",
+    "screens": "node tests/e2e/screens.cjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.1",

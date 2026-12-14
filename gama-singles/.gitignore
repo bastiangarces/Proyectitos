@@ -16,3 +16,4 @@ data/
 # Artefactos de pruebas
 test-results/
 screenshots/
+e2e-failure.png
