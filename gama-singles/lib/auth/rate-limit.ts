@@ -1,9 +1,15 @@
 export const LOGIN_MAX_FAILS = 5
 export const LOGIN_WINDOW_MS = 15 * 60 * 1000
 
+export type AttemptResult = { allowed: boolean; retryAfterSec: number }
+
+/**
+ * Cada intento de login se registra ANTES de verificar la contraseña, y un
+ * login correcto limpia el registro. Así, muchos intentos en paralelo no
+ * pueden pasar todos antes de que se anote el primer fallo.
+ */
 export interface RateLimiter {
-  check(ip: string): Promise<{ allowed: boolean; retryAfterSec: number }>
-  fail(ip: string): Promise<void>
+  attempt(ip: string): Promise<AttemptResult>
   reset(ip: string): Promise<void>
 }
 
@@ -18,30 +24,23 @@ export function createMemoryRateLimiter(opts: Opts = {}): RateLimiter {
   const max = opts.max ?? LOGIN_MAX_FAILS
   const windowMs = opts.windowMs ?? LOGIN_WINDOW_MS
   const now = opts.now ?? Date.now
-  const fails = new Map<string, number[]>()
-
-  const recent = (ip: string) => {
-    const cutoff = now() - windowMs
-    const list = (fails.get(ip) ?? []).filter((t) => t > cutoff)
-    if (list.length) fails.set(ip, list)
-    else fails.delete(ip)
-    return list
-  }
+  const attempts = new Map<string, number[]>()
 
   return {
-    async check(ip) {
-      const list = recent(ip)
-      if (list.length < max) return { allowed: true, retryAfterSec: 0 }
-      const retryAfterMs = list[0] + windowMs - now()
-      return { allowed: false, retryAfterSec: Math.max(1, Math.ceil(retryAfterMs / 1000)) }
-    },
-    async fail(ip) {
-      const list = recent(ip)
-      list.push(now())
-      fails.set(ip, list)
+    // Sin await adentro: leer y anotar ocurre de una vez, sin carreras.
+    async attempt(ip) {
+      const t = now()
+      const list = (attempts.get(ip) ?? []).filter((at) => at > t - windowMs)
+      if (list.length >= max) {
+        attempts.set(ip, list)
+        return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((list[0] + windowMs - t) / 1000)) }
+      }
+      list.push(t)
+      attempts.set(ip, list)
+      return { allowed: true, retryAfterSec: 0 }
     },
     async reset(ip) {
-      fails.delete(ip)
+      attempts.delete(ip)
     },
   }
 }

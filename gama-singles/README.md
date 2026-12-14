@@ -110,8 +110,9 @@ La service role key es secreta: va solo en variables de entorno del servidor, nu
 - La contraseña se verifica solo en el servidor. El usuario se compara en tiempo constante y bcrypt corre siempre, aunque el usuario sea incorrecto. El mensaje de error es siempre "Usuario o contraseña incorrectos".
 - La sesión es una cookie `httpOnly`, `Secure` (en producción), `SameSite=Lax`, firmada (JWT HS256 con `SESSION_SECRET`) y con expiración de 7 días.
 - Todas las rutas de escritura (`/api/admin/*`) validan la sesión en el servidor y rechazan peticiones de otro origen. Las páginas del panel también la validan antes de mostrarse.
-- Límite de intentos de login por IP: 5 fallos cada 15 minutos.
-- Subida de fotos: el servidor revisa el tipo real del archivo por sus primeros bytes (JPG, PNG, WebP o HEIC), rechaza más de 8 MB, corrige la orientación, quita los metadatos (EXIF/GPS) y genera versiones WebP de 480, 960 y 1600 px.
+- Límite de intentos de login por IP: 5 intentos cada 15 minutos. Cada intento se anota antes de revisar la contraseña, así que mandar muchos en paralelo no sirve para saltarse el límite. La IP se toma de `x-forwarded-for`, que en Vercel pone la propia plataforma; si despliegas en otro lado, asegúrate de que tu proxy también la reescriba.
+- "Cerrar sesión" borra la cookie de ese navegador. Si crees que alguien copió tu sesión, cambia `SESSION_SECRET` en Vercel y vuelve a desplegar: eso cierra todas las sesiones abiertas.
+- Subida de fotos: el servidor revisa el tipo real del archivo por sus primeros bytes (JPG, PNG, WebP o HEIC), rechaza más de 8 MB o más de 80 megapíxeles, corrige la orientación, quita los metadatos (EXIF/GPS) y genera versiones WebP de 480, 960 y 1600 px.
 - `/gamaadmin` y `/api/` están bloqueados en `robots.txt`, con `noindex, nofollow` en los metadatos y en la cabecera `X-Robots-Tag`.
 
 ---

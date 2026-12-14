@@ -56,25 +56,27 @@ describe('session token', () => {
 })
 
 describe('memory rate limiter', () => {
-  it('bloquea tras 5 fallos y libera después de 15 minutos', async () => {
+  it('permite 5 intentos, bloquea el sexto y libera después de 15 minutos', async () => {
     let now = 1_000_000
     const rl = createMemoryRateLimiter({ now: () => now })
-    for (let i = 0; i < 5; i++) {
-      expect((await rl.check('1.2.3.4')).allowed).toBe(true)
-      await rl.fail('1.2.3.4')
-    }
-    const blocked = await rl.check('1.2.3.4')
+    for (let i = 0; i < 5; i++) expect((await rl.attempt('1.2.3.4')).allowed).toBe(true)
+    const blocked = await rl.attempt('1.2.3.4')
     expect(blocked.allowed).toBe(false)
     expect(blocked.retryAfterSec).toBeGreaterThan(0)
-    expect((await rl.check('5.6.7.8')).allowed).toBe(true)
+    expect((await rl.attempt('5.6.7.8')).allowed).toBe(true)
     now += 15 * 60 * 1000 + 1
-    expect((await rl.check('1.2.3.4')).allowed).toBe(true)
+    expect((await rl.attempt('1.2.3.4')).allowed).toBe(true)
   })
-  it('reset limpia los fallos de una IP', async () => {
+  it('10 intentos simultáneos: solo 5 pasan', async () => {
     const rl = createMemoryRateLimiter()
-    for (let i = 0; i < 5; i++) await rl.fail('ip')
+    const res = await Promise.all(Array.from({ length: 10 }, () => rl.attempt('ip')))
+    expect(res.filter((r) => r.allowed)).toHaveLength(5)
+  })
+  it('reset limpia los intentos de una IP', async () => {
+    const rl = createMemoryRateLimiter()
+    for (let i = 0; i < 5; i++) await rl.attempt('ip')
     await rl.reset('ip')
-    expect((await rl.check('ip')).allowed).toBe(true)
+    expect((await rl.attempt('ip')).allowed).toBe(true)
   })
 })
 
@@ -112,12 +114,17 @@ describe('supabase rate limiter', () => {
     let now = Date.parse('2026-12-14T12:00:00Z')
     const db = fakeAttemptsDb()
     const rl = createSupabaseRateLimiter(db as any, { now: () => now })
-    for (let i = 0; i < 5; i++) await rl.fail('9.9.9.9')
-    expect((await rl.check('9.9.9.9')).allowed).toBe(false)
+    for (let i = 0; i < 5; i++) expect((await rl.attempt('9.9.9.9')).allowed).toBe(true)
+    expect((await rl.attempt('9.9.9.9')).allowed).toBe(false)
     now += 15 * 60 * 1000 + 1000
-    expect((await rl.check('9.9.9.9')).allowed).toBe(true)
-    now -= 15 * 60 * 1000 + 1000
+    expect((await rl.attempt('9.9.9.9')).allowed).toBe(true)
     await rl.reset('9.9.9.9')
-    expect((await rl.check('9.9.9.9')).allowed).toBe(true)
+    expect((await rl.attempt('9.9.9.9')).allowed).toBe(true)
+  })
+  it('10 intentos simultáneos contra la tabla: como máximo 5 pasan', async () => {
+    const db = fakeAttemptsDb()
+    const rl = createSupabaseRateLimiter(db as any)
+    const res = await Promise.all(Array.from({ length: 10 }, () => rl.attempt('8.8.8.8')))
+    expect(res.filter((r) => r.allowed).length).toBeLessThanOrEqual(5)
   })
 })

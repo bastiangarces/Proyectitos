@@ -1,9 +1,11 @@
+import { requireAdmin } from '@/lib/auth/server-session'
 import Link from 'next/link'
 import { CardForm } from '@/components/admin/CardForm'
 
 export const metadata = { title: 'Nueva carta' }
 
-export default function NewCardPage() {
+export default async function NewCardPage() {
+  await requireAdmin()
   return (
     <>
       <nav className="admin-back" aria-label="Volver">

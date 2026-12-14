@@ -90,6 +90,27 @@ describe('login', () => {
     const other = await handleLogin(jsonReq('/api/admin/login', { user: 'gama', password: PASSWORD }, { 'x-forwarded-for': '200.2.2.2' }), deps)
     expect(other.status).toBe(200)
   })
+  it('10 intentos en paralelo desde la misma IP: como máximo 5 llegan a verificar la contraseña', async () => {
+    const h = { 'x-forwarded-for': '200.3.3.3' }
+    const all = await Promise.all(
+      Array.from({ length: 10 }, () => handleLogin(jsonReq('/api/admin/login', { user: 'x', password: 'y' }, h), deps)),
+    )
+    const statuses = all.map((r) => r.status)
+    expect(statuses.filter((s) => s === 401)).toHaveLength(5)
+    expect(statuses.filter((s) => s === 429)).toHaveLength(5)
+  })
+  it('un login correcto limpia los intentos fallidos previos', async () => {
+    const h = { 'x-forwarded-for': '200.4.4.4' }
+    for (let i = 0; i < 4; i++) await handleLogin(jsonReq('/api/admin/login', { user: 'x', password: 'y' }, h), deps)
+    expect((await handleLogin(jsonReq('/api/admin/login', { user: 'gama', password: PASSWORD }, h), deps)).status).toBe(200)
+    for (let i = 0; i < 5; i++) {
+      expect((await handleLogin(jsonReq('/api/admin/login', { user: 'x', password: 'y' }, h), deps)).status).toBe(401)
+    }
+  })
+  it('rechaza un cuerpo de login enorme sin procesarlo', async () => {
+    const res = await handleLogin(jsonReq('/api/admin/login', { user: 'gama', password: 'x'.repeat(20000) }), deps)
+    expect(res.status).toBe(413)
+  })
   it('rechaza un login desde otro origen', async () => {
     const res = await handleLogin(jsonReq('/api/admin/login', { user: 'gama', password: PASSWORD }, { origin: 'http://malo.test' }), deps)
     expect(res.status).toBe(403)

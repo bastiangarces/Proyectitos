@@ -18,6 +18,8 @@ export type AdminDeps = {
 }
 
 export const LOGIN_ERROR = 'Usuario o contraseña incorrectos'
+/** Un login real pesa menos de 1 KB; no se lee nada más grande. */
+const LOGIN_MAX_BODY = 4096
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
@@ -38,8 +40,12 @@ async function guard(req: Request, deps: AdminDeps): Promise<Response | null> {
 
 export async function handleLogin(req: Request, deps: AdminDeps): Promise<Response> {
   if (!isSameOrigin(req)) return forbidden()
+  const tooBig = () => json({ error: 'Solicitud demasiado grande.' }, 413)
+  if (Number(req.headers.get('content-length') ?? 0) > LOGIN_MAX_BODY) return tooBig()
+  const raw = await req.text().catch(() => '')
+  if (raw.length > LOGIN_MAX_BODY) return tooBig()
   const ip = clientIp(req)
-  const gate = await deps.limiter.check(ip)
+  const gate = await deps.limiter.attempt(ip)
   if (!gate.allowed) {
     const mins = Math.ceil(gate.retryAfterSec / 60)
     return json(
@@ -52,7 +58,7 @@ export async function handleLogin(req: Request, deps: AdminDeps): Promise<Respon
   let user = ''
   let password = ''
   try {
-    const body = (await req.json()) as { user?: unknown; password?: unknown }
+    const body = JSON.parse(raw) as { user?: unknown; password?: unknown }
     user = typeof body.user === 'string' ? body.user.trim() : ''
     password = typeof body.password === 'string' ? body.password : ''
   } catch {
@@ -60,10 +66,7 @@ export async function handleLogin(req: Request, deps: AdminDeps): Promise<Respon
   }
 
   const ok = await verifyCredentials(user, password, { user: deps.auth.user, hash: deps.auth.hash })
-  if (!ok) {
-    await deps.limiter.fail(ip)
-    return json({ error: LOGIN_ERROR }, 401)
-  }
+  if (!ok) return json({ error: LOGIN_ERROR }, 401)
   await deps.limiter.reset(ip)
   const token = await createSessionToken(deps.auth.secret)
   return json({ ok: true }, 200, { 'set-cookie': serializeSessionCookie(token) })

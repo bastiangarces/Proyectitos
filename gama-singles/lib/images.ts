@@ -3,6 +3,8 @@ import { VARIANT_WIDTHS, type VariantWidth } from './cards/variants'
 
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 export const MAX_UPLOAD_LABEL = '8 MB'
+/** Tope de megapíxeles: una foto de teléfono de 48 MP pasa; un PNG chico de 100 MP de puro blanco, no. */
+export const MAX_INPUT_PIXELS = 80_000_000
 
 export class ImageError extends Error {}
 
@@ -48,9 +50,13 @@ export async function processUpload(
   }
 
   try {
-    const base = sharp(source, { failOn: 'error' }).rotate()
-    const meta = await base.metadata()
+    // metadata() lee solo la cabecera: se revisa el tamaño antes de decodificar nada.
+    const meta = await sharp(source).metadata()
     if (!meta.width || !meta.height) throw new Error('sin dimensiones')
+    if (meta.width * meta.height > MAX_INPUT_PIXELS) {
+      throw new ImageError('La foto es demasiado grande (más de 80 megapíxeles). Prueba con una foto normal del teléfono.')
+    }
+    const base = sharp(source, { failOn: 'error', limitInputPixels: MAX_INPUT_PIXELS }).rotate()
     const variants = await Promise.all(
       VARIANT_WIDTHS.map(async (width) => ({
         width,
@@ -62,7 +68,8 @@ export async function processUpload(
       })),
     )
     return { variants }
-  } catch {
+  } catch (e) {
+    if (e instanceof ImageError) throw e
     throw new ImageError('No pudimos leer la imagen. Puede estar dañada; prueba con otra foto.')
   }
 }

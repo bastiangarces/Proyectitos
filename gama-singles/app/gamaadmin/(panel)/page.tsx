@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth/server-session'
 import Link from 'next/link'
 import { getCardRepository } from '@/lib/cards'
 import { CardList } from '@/components/admin/CardList'
@@ -6,6 +7,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Cartas' }
 
 export default async function AdminHome() {
+  await requireAdmin() // además del layout: en navegación cliente el layout no se vuelve a ejecutar
   let cards
   try {
     cards = await getCardRepository().list()

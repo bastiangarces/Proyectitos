@@ -49,6 +49,11 @@ describe('processUpload', () => {
     const meta = await sharp(out.variants[0].data).metadata()
     expect(meta.height! > meta.width!).toBe(true)
   })
+  it('rechaza una imagen de más de 80 megapíxeles (bomba de descompresión)', async () => {
+    const huge = await sharp({ create: { width: 10000, height: 8100, channels: 3, background: '#fff' } }).png({ compressionLevel: 9 }).toBuffer()
+    expect(huge.length).toBeLessThan(MAX_UPLOAD_BYTES)
+    await expect(processUpload(huge)).rejects.toThrow(/demasiado grande/)
+  }, 30000)
   it('rechaza una imagen corrupta con cabecera válida', async () => {
     const broken = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(200, 7)])
     await expect(processUpload(broken)).rejects.toThrow('No pudimos leer la imagen')
