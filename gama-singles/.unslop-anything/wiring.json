@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "targets": [
+    "app",
+    "components"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/(tienda)/(inicio)/loading.tsx",
+      "file": "app/(tienda)/(inicio)/loading.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/(inicio)/page.tsx",
+      "file": "app/(tienda)/(inicio)/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "intro-titulo",
+      "line": 20,
+      "file": "app/(tienda)/(inicio)/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/carta/[id]/not-found.tsx",
+      "file": "app/(tienda)/carta/[id]/not-found.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 10,
+      "file": "app/(tienda)/carta/[id]/not-found.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/carta/[id]/page.tsx",
+      "file": "app/(tienda)/carta/[id]/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 59,
+      "file": "app/(tienda)/carta/[id]/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "detalle-titulo",
+      "line": 72,
+      "file": "app/(tienda)/carta/[id]/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/error.tsx",
+      "file": "app/(tienda)/error.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onRetry reset",
+      "line": 8,
+      "file": "app/(tienda)/error.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/layout.tsx",
+      "file": "app/(tienda)/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#contenido",
+      "line": 8,
+      "file": "app/(tienda)/layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contenido",
+      "line": 12,
+      "file": "app/(tienda)/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(tienda)/store.css",
+      "file": "app/(tienda)/store.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/api/admin/cards/[id]/route.ts",
+      "file": "app/api/admin/cards/[id]/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/api/admin/cards/route.ts",
+      "file": "app/api/admin/cards/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/api/admin/login/route.ts",
+      "file": "app/api/admin/login/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/api/admin/logout/route.ts",
+      "file": "app/api/admin/logout/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/api/img/[...key]/route.ts",
+      "file": "app/api/img/[...key]/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/(panel)/[id]/editar/page.tsx",
+      "file": "app/gamaadmin/(panel)/[id]/editar/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin",
+      "line": 15,
+      "file": "app/gamaadmin/(panel)/[id]/editar/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/(panel)/layout.tsx",
+      "file": "app/gamaadmin/(panel)/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin",
+      "line": 13,
+      "file": "app/gamaadmin/(panel)/layout.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 18,
+      "file": "app/gamaadmin/(panel)/layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contenido",
+      "line": 25,
+      "file": "app/gamaadmin/(panel)/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/(panel)/nueva/page.tsx",
+      "file": "app/gamaadmin/(panel)/nueva/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin",
+      "line": 10,
+      "file": "app/gamaadmin/(panel)/nueva/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/(panel)/page.tsx",
+      "file": "app/gamaadmin/(panel)/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin/nueva",
+      "line": 28,
+      "file": "app/gamaadmin/(panel)/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/admin.css",
+      "file": "app/gamaadmin/admin.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/layout.tsx",
+      "file": "app/gamaadmin/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/gamaadmin/login/page.tsx",
+      "file": "app/gamaadmin/login/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/globals.css",
+      "file": "app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/layout.tsx",
+      "file": "app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "./fonts/poppins-latin-400-normal.woff2",
+      "line": 7,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "./fonts/poppins-latin-500-normal.woff2",
+      "line": 8,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "./fonts/poppins-latin-600-normal.woff2",
+      "line": 9,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "./fonts/poppins-latin-700-normal.woff2",
+      "line": 10,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "./fonts/poppins-latin-800-normal.woff2",
+      "line": 11,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/robots.ts",
+      "file": "app/robots.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/sitemap.ts",
+      "file": "app/sitemap.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/admin/CardForm.tsx",
+      "file": "components/admin/CardForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin",
+      "line": 189,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit onSubmit",
+      "line": 178,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange pickFile",
+      "line": 210,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick fileRef.current.click",
+      "line": 216,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTitle",
+      "line": 250,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDescription",
+      "line": 277,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPrice",
+      "line": 302,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError setPreviewFailed",
+      "line": 332,
+      "file": "components/admin/CardForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/admin/CardList.tsx",
+      "file": "components/admin/CardList.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin/login",
+      "line": 34,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setError",
+      "line": 76,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setTarget",
+      "line": 92,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel if",
+      "line": 93,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTarget",
+      "line": 109,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick confirmDelete",
+      "line": 112,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "confirm-title",
+      "line": 97,
+      "file": "components/admin/CardList.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/admin/LoginForm.tsx",
+      "file": "components/admin/LoginForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin",
+      "line": 32,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "user",
+      "line": 55,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "password",
+      "line": 69,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit onSubmit",
+      "line": 47,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShow",
+      "line": 73,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "user",
+      "line": 57,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "password",
+      "line": 69,
+      "file": "components/admin/LoginForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/admin/LogoutButton.tsx",
+      "file": "components/admin/LogoutButton.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gamaadmin/login",
+      "line": 14,
+      "file": "components/admin/LogoutButton.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick logout",
+      "line": 19,
+      "file": "components/admin/LogoutButton.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/CardPhoto.tsx",
+      "file": "components/store/CardPhoto.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/store/CardTile.tsx",
+      "file": "components/store/CardTile.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/store/Catalog.tsx",
+      "file": "components/store/Catalog.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setQ",
+      "line": 59,
+      "file": "components/store/Catalog.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOrden",
+      "line": 66,
+      "file": "components/store/Catalog.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setQ",
+      "line": 89,
+      "file": "components/store/Catalog.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "catalogo-titulo",
+      "line": 38,
+      "file": "components/store/Catalog.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/CatalogStates.tsx",
+      "file": "components/store/CatalogStates.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick retry",
+      "line": 35,
+      "file": "components/store/CatalogStates.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/Foil.tsx",
+      "file": "components/store/Foil.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove onMove",
+      "line": 41,
+      "file": "components/store/Foil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave onLeave",
+      "line": 41,
+      "file": "components/store/Foil.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/Logo.tsx",
+      "file": "components/store/Logo.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 6,
+      "file": "components/store/Logo.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/Sections.tsx",
+      "file": "components/store/Sections.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/#como-comprar",
+      "line": 51,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/#envios",
+      "line": 52,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "foil-stroke",
+      "line": 11,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "como-comprar",
+      "line": 83,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "como-comprar-titulo",
+      "line": 86,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "envios",
+      "line": 126,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "envios-titulo",
+      "line": 129,
+      "file": "components/store/Sections.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/store/WhatsAppFab.tsx",
+      "file": "components/store/WhatsAppFab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/store/WhatsAppIcon.tsx",
+      "file": "components/store/WhatsAppIcon.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/store/links.ts",
+      "file": "components/store/links.ts",
+      "line": 1
+    }
+  ]
+}

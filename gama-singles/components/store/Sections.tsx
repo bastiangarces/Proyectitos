@@ -3,45 +3,6 @@ import { Logo } from './Logo'
 import { FACEBOOK_URL, INSTAGRAM_URL } from './links'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
-/* Íconos de línea con el degradado de la marca, como las destacadas de Instagram. */
-function FoilDefs() {
-  return (
-    <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-      <defs>
-        <linearGradient id="foil-stroke" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8F52E8" />
-          <stop offset="0.55" stopColor="#F062AE" />
-          <stop offset="1" stopColor="#FD8054" />
-        </linearGradient>
-      </defs>
-    </svg>
-  )
-}
-
-const stroke = { fill: 'none', stroke: 'url(#foil-stroke)', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
-
-const icons = {
-  chat: (
-    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-      <path {...stroke} d="M4 5.5h16v10H9.5L5.5 19v-3.5H4z" />
-      <path {...stroke} d="M8 9.5h8M8 12.5h5" />
-    </svg>
-  ),
-  check: (
-    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-      <circle {...stroke} cx="12" cy="12" r="8" />
-      <path {...stroke} d="m8.5 12.2 2.4 2.4 4.6-5" />
-    </svg>
-  ),
-  truck: (
-    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-      <path {...stroke} d="M3 6.5h11v9H3zM14 9.5h3.8l3.2 3.2v2.8H14" />
-      <circle {...stroke} cx="7" cy="17.5" r="1.8" />
-      <circle {...stroke} cx="17" cy="17.5" r="1.8" />
-    </svg>
-  ),
-}
-
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -59,39 +20,34 @@ export function SiteHeader() {
 const STEPS = [
   {
     n: '1/3',
-    icon: icons.chat,
     title: 'Me escribes por WhatsApp',
     text: 'Toca «Consultar por WhatsApp» en la carta que te gusta. El mensaje llega con el nombre y el precio, así sé de cuál me hablas.',
   },
   {
     n: '2/3',
-    icon: icons.check,
     title: 'Acordamos el pago',
     text: 'Te confirmo que sigue disponible y vemos juntos cómo pagar.',
   },
   {
     n: '3/3',
-    icon: icons.truck,
     title: 'Te la envío',
     text: 'Coordinamos el despacho desde Santiago a cualquier parte de Chile.',
   },
 ]
 
 export function HowToBuy({ compact = false }: { compact?: boolean }) {
-  const Heading = compact ? 'h2' : 'h2'
   return (
     <section id="como-comprar" className={`howto on-tinta${compact ? ' howto-compact' : ''}`} aria-labelledby="como-comprar-titulo">
-      <FoilDefs />
       <div className="wrap">
-        <Heading id="como-comprar-titulo" className="section-title">
+        <h2 id="como-comprar-titulo" className="section-title">
           Cómo comprar
-        </Heading>
+        </h2>
         <ol className="steps">
           {STEPS.map((s) => (
             <li key={s.n} className="step">
-              <span className="step-icon">{s.icon}</span>
               <span className="step-n tnum" aria-hidden="true">
-                {s.n}
+                {s.n.split('/')[0]}
+                <span className="step-of">/{s.n.split('/')[1]}</span>
               </span>
               <h3 className="step-title">
                 <span className="visually-hidden">Paso {s.n.replace('/', ' de ')}: </span>
