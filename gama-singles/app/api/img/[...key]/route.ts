@@ -1,5 +1,6 @@
 import { getEnv } from '@/lib/env'
-import { getImageStore } from '@/lib/cards'
+import path from 'node:path'
+import { localDataDir } from '@/lib/cards'
 import { LocalImageStore } from '@/lib/storage/local-store'
 
 export const runtime = 'nodejs'
@@ -8,8 +9,9 @@ export const dynamic = 'force-dynamic'
 /** Sirve las imágenes del modo local. En Supabase las sirve su CDN. */
 export async function GET(_req: Request, { params }: { params: Promise<{ key: string[] }> }) {
   if (getEnv().backend !== 'local') return new Response('No encontrado', { status: 404 })
-  const store = getImageStore()
-  if (!(store instanceof LocalImageStore)) return new Response('No encontrado', { status: 404 })
+  // Instancia propia: las páginas y los route handlers se empaquetan por separado,
+  // así que no se comparte la clase con el backend cacheado.
+  const store = new LocalImageStore(path.join(localDataDir(), 'uploads'))
   const { key } = await params
   const data = await store.read(key.join('/'))
   if (!data || !key.at(-1)?.endsWith('.webp')) return new Response('No encontrado', { status: 404 })
