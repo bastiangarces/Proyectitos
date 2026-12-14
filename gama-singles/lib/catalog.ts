@@ -16,7 +16,12 @@ export async function loadCatalog(): Promise<CatalogResult> {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
+/** UUID (panel), demo- (datos de ejemplo) o c- (catálogo de GitHub Pages). */
+export function isCardId(id: string): boolean {
+  return UUID.test(id) || /^(demo|c)-[a-z0-9][a-z0-9-]{0,60}$/.test(id)
+}
+
 export async function loadCard(id: string): Promise<Card | null> {
-  if (!UUID.test(id) && !/^demo-[a-z0-9-]+$/.test(id)) return null
+  if (!isCardId(id)) return null
   return getCardRepository().get(id)
 }

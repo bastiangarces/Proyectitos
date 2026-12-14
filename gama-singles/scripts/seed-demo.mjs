@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Carga 3 cartas de DEMOSTRACIÓN en el modo local (data/), con las fotos
-// reales del Instagram de Gama Singles que están en seed/.
+// reales del Instagram de Gama Singles que están en catalogo/fotos/.
 // Los PRECIOS SON DE EJEMPLO: no son precios reales del dueño.
 // Solo funciona con DATA_BACKEND=local (no toca Supabase).
 import { randomUUID } from 'node:crypto'
@@ -44,7 +44,7 @@ const base = Date.now() - DEMO.length * 60_000
 for (const [i, d] of DEMO.entries()) {
   const id = randomUUID()
   const version = (base + i).toString(36)
-  const src = await fs.readFile(path.join(root, 'seed', d.file))
+  const src = await fs.readFile(path.join(root, 'catalogo', 'fotos', d.file))
   await fs.mkdir(path.join(uploads, id), { recursive: true })
   for (const w of WIDTHS) {
     const out = await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()

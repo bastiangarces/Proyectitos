@@ -1,0 +1,23 @@
+[
+  {
+    "foto": "charizard-ex.jpg",
+    "titulo": "🔥 Charizard ex #199 · Scarlet & Violet 151",
+    "descripcion": "🇪🇸 Español · NM\nIlustración especial. En toploader.",
+    "precio": 0,
+    "publicar": false
+  },
+  {
+    "foto": "trio-gx.jpg",
+    "titulo": "⚡ Moltres, Zapdos & Articuno GX #44/68 · Hidden Fates",
+    "descripcion": "🇪🇸 Español · NM\nEn toploader.",
+    "precio": 0,
+    "publicar": false
+  },
+  {
+    "foto": "charizard-gx.jpg",
+    "titulo": "🔥 Charizard GX 9/68 · Hidden Fates",
+    "descripcion": "🇪🇸 Español · NM\nEn toploader.",
+    "precio": 0,
+    "publicar": false
+  }
+]

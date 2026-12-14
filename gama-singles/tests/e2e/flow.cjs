@@ -69,7 +69,7 @@ const ok = (msg) => {
     await page.getByText('Escribe el título de la carta.').waitFor()
     ok('formulario vacío muestra errores por campo')
 
-    await page.setInputFiles('input[type=file]', path.join(__dirname, '../../seed/charizard-gx.jpg'))
+    await page.setInputFiles('input[type=file]', path.join(__dirname, '../../catalogo/fotos/charizard-gx.jpg'))
     await page.fill('input[placeholder^="🔥"]', TITLE)
     await page.fill('textarea', '🇪🇸 Español · NM\nPrueba e2e.')
     await page.fill('input[inputmode=numeric]', '45990')

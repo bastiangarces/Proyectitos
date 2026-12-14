@@ -18,6 +18,18 @@ export function Catalog({ cards, initialQ, initialOrden }: Props) {
   const visible = useMemo(() => filterAndSort(cards, q, orden), [cards, q, orden])
   const filtering = q.trim() !== '' || orden !== 'nuevas'
 
+  // En el sitio estático (GitHub Pages) el servidor no ve ?q= ni ?orden=: se leen aquí al cargar.
+  useEffect(() => {
+    if (initialQ || initialOrden !== 'nuevas') return
+    const sp = new URLSearchParams(window.location.search)
+    const urlQ = (sp.get('q') ?? '').slice(0, 80)
+    const urlOrden = parseOrden(sp.get('orden') ?? '')
+    if (urlQ) setQ(urlQ)
+    if (urlOrden !== 'nuevas') setOrden(urlOrden)
+    // Solo al montar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // Refleja búsqueda y orden en la URL sin navegar (se puede compartir el enlace).
   useEffect(() => {
     const url = new URL(window.location.href)

@@ -58,7 +58,7 @@ async function settle(page) {
       await page.screenshot({ path: `${OUT}/panel-${w}.png`, fullPage: true })
 
       await page.goto(`${BASE}/gamaadmin/nueva`)
-      await page.setInputFiles('input[type=file]', path.join(__dirname, '../../seed/charizard-ex.jpg'))
+      await page.setInputFiles('input[type=file]', path.join(__dirname, '../../catalogo/fotos/charizard-ex.jpg'))
       await page.fill('input[placeholder^="🔥"]', '🔥 Charizard ex #199 · Scarlet & Violet 151')
       await page.fill('textarea', '🇪🇸 Español · NM\nIlustración especial.')
       await page.fill('input[inputmode=numeric]', '74990')

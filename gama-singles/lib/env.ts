@@ -30,3 +30,9 @@ export function siteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   return raw.replace(/\/+$/, '')
 }
+
+/** URL absoluta para metadatos (Open Graph, JSON-LD). Una ruta "/..." se cuelga del dominio del sitio. */
+export function absoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl
+  return `${new URL(siteUrl()).origin}${pathOrUrl}`
+}

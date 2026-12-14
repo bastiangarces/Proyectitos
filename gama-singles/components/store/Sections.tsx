@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { asset } from '@/lib/base-path'
 import { GLOBAL_WHATSAPP_URL, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import { Logo } from './Logo'
 import { FACEBOOK_URL, INSTAGRAM_URL } from './links'
@@ -9,8 +11,8 @@ export function SiteHeader() {
       <div className="wrap site-header-inner">
         <Logo priority />
         <nav aria-label="Secciones" className="site-nav">
-          <a href="/#como-comprar">Cómo comprar</a>
-          <a href="/#envios">Envíos</a>
+          <Link href="/#como-comprar">Cómo comprar</Link>
+          <Link href="/#envios">Envíos</Link>
         </nav>
       </div>
     </header>
@@ -118,7 +120,7 @@ export function SiteFooter() {
     <footer className="site-footer on-tinta">
       <div className="wrap site-footer-inner">
         <div className="footer-brand">
-          <img src="/brand/gama-avatar.png" alt="" width={72} height={72} />
+          <img src={asset('/brand/gama-avatar.png')} alt="" width={72} height={72} />
           <div>
             <p className="footer-name">Gama | Pokémon TCG Singles Chile</p>
             <p className="footer-meta">Santiago de Chile</p>

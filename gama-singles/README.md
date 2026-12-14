@@ -31,7 +31,7 @@ Completa `.env.local`:
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` |
 
 ```bash
-npm run seed:demo   # opcional: 3 cartas de ejemplo con fotos reales y precios de prueba
+npm run seed:demo   # opcional: 3 cartas de ejemplo (fotos de catalogo/fotos, precios de prueba)
 npm run dev         # http://localhost:3000
 ```
 
@@ -103,6 +103,38 @@ La service role key es secreta: va solo en variables de entorno del servidor, nu
 `npm run seed:demo` funciona solo en local. En producción la tienda parte vacía y muestra "Todavía no hay cartas publicadas" hasta que subas la primera.
 
 ---
+
+## 4b. Publicar en GitHub Pages (solo la tienda)
+
+GitHub Pages solo sirve páginas fijas, sin servidor. Por eso ahí se publica **la tienda sin el panel**: no hay `/gamaadmin`, y las cartas se cargan editando archivos en el repositorio. Cuando tengas Vercel y Supabase, la versión completa (con panel) sigue funcionando igual, sin cambios.
+
+Dirección: `https://<tu-usuario>.github.io/Proyectitos/`
+
+**Activarlo (una sola vez):** en GitHub, ve al repositorio → **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**. Desde ahí, cada cambio en `main` dentro de `gama-singles/` publica el sitio solo en un par de minutos. El progreso se ve en la pestaña **Actions**.
+
+**Agregar o cambiar cartas** (se puede hacer desde la web de GitHub, también en el teléfono):
+
+1. Sube la foto a `gama-singles/catalogo/fotos/` (**Add file → Upload files**). Sirven JPG, PNG, WebP o HEIC.
+2. Edita `gama-singles/catalogo/cartas.json` (el lápiz ✏️) y agrega un bloque **al principio** de la lista. La primera de la lista aparece primero en la tienda:
+
+```json
+[
+  {
+    "foto": "pikachu-vmax.jpg",
+    "titulo": "⚡ Pikachu VMAX #44/185 · Vivid Voltage · 🇺🇸 Inglés · NM",
+    "descripcion": "🇺🇸 Inglés · NM\nEn toploader.",
+    "precio": 25990
+  },
+  { "foto": "...", "titulo": "...", "precio": 0 }
+]
+```
+
+- `precio`: en pesos, sin puntos (`25990`) o con puntos entre comillas (`"25.990"`).
+- `descripcion` es opcional; `\n` es un salto de línea.
+- `"publicar": false` deja la carta guardada pero oculta (sirve para las vendidas o las que aún no tienen precio).
+- Separa cada bloque con una coma. Si algo queda mal, la publicación se detiene y en **Actions** aparece qué carta revisar, por ejemplo: `Carta 2: falta el título.` El sitio anterior sigue en línea mientras tanto.
+
+Para probarlo en tu computador: `npm run build:pages` deja el sitio en `out-pages/`.
 
 ## 5. Seguridad del panel
 

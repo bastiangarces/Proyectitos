@@ -6,6 +6,7 @@ import { loadCard } from '@/lib/catalog'
 import { formatCLP } from '@/lib/format'
 import { buildCardLink } from '@/lib/whatsapp'
 import { variantUrl } from '@/lib/cards/variants'
+import { absoluteUrl } from '@/lib/env'
 import { CardPhoto } from '@/components/store/CardPhoto'
 import { Foil } from '@/components/store/Foil'
 import { HowToBuy } from '@/components/store/Sections'
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${card.title} · ${formatCLP(card.price_clp)}`,
       description,
-      images: [{ url: variantUrl(card.image_url, 960), width: 960, height: 1200, alt: card.title }],
+      images: [{ url: absoluteUrl(variantUrl(card.image_url, 960)), width: 960, height: 1200, alt: card.title }],
     },
   }
 }
@@ -43,7 +44,7 @@ export default async function CardPage({ params }: Props) {
     '@type': 'Product',
     name: card.title,
     description: card.description || undefined,
-    image: card.image_url.startsWith('http') ? card.image_url : undefined,
+    image: absoluteUrl(card.image_url),
     offers: {
       '@type': 'Offer',
       price: card.price_clp,

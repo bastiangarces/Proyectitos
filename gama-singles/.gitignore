@@ -17,3 +17,7 @@ data/
 test-results/
 screenshots/
 e2e-failure.png
+
+# Build de GitHub Pages
+.pages-build/
+out-pages/
