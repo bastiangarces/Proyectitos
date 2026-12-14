@@ -72,7 +72,7 @@ export default async function CardPage({ params }: Props) {
           <h1 id="detalle-titulo" className="detail-title">
             {card.title}
           </h1>
-          <p className="detail-price tnum">
+          <p className="detail-price tnum" style={{ '--chars': formatCLP(card.price_clp).length } as React.CSSProperties}>
             <span className="visually-hidden">Precio: </span>
             {formatCLP(card.price_clp)}
           </p>

@@ -12,6 +12,11 @@
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
+/* El header y el botón Publicar son fijos: el campo enfocado nunca queda tapado. */
+html:has(.admin-header) {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 6.5rem;
+}
 .admin-header {
   background: var(--tinta);
   color: var(--sobre-tinta);

@@ -40,6 +40,12 @@ async function prepareImage(file: File): Promise<Blob> {
 type Props = { card?: Card }
 type Success = { id: string; title: string; mode: 'create' | 'edit' }
 
+/** El botón Publicar queda fijo abajo en el teléfono: el campo enfocado se desplaza para no quedar debajo (usa el scroll-padding de admin.css). */
+function keepFieldVisible(e: React.FocusEvent<HTMLFormElement>) {
+  const el = e.target
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) el.scrollIntoView({ block: 'nearest' })
+}
+
 export function CardForm({ card }: Props) {
   const router = useRouter()
   const editing = Boolean(card)
@@ -175,7 +181,7 @@ export function CardForm({ card }: Props) {
 
   return (
     <div className="editor">
-      <form className="form editor-form" onSubmit={onSubmit} noValidate>
+      <form className="form editor-form" onSubmit={onSubmit} onFocus={keepFieldVisible} noValidate>
         {success && (
           <div className="form-alert form-alert-ok" role="status" tabIndex={-1} ref={successRef}>
             <p>
@@ -205,8 +211,7 @@ export function CardForm({ card }: Props) {
             id={ids.image}
             type="file"
             accept={ACCEPT}
-            className="visually-hidden"
-            tabIndex={-1}
+            hidden
             onChange={(e) => pickFile(e.target.files?.[0])}
           />
           <button

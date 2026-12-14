@@ -11,7 +11,9 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
       <SiteHeader />
       <main id="contenido">{children}</main>
       <SiteFooter />
-      <WhatsAppFab />
+      <aside aria-label="Contacto por WhatsApp">
+        <WhatsAppFab />
+      </aside>
     </>
   )
 }

@@ -69,6 +69,7 @@ h2,
 h3,
 p {
   margin: 0;
+  overflow-wrap: break-word; /* títulos y descripciones con palabras larguísimas no rompen la grilla */
 }
 
 h1,

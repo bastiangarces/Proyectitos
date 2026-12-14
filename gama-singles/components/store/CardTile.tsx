@@ -37,7 +37,7 @@ export function CardTile({ card, featured, priority }: Props) {
           <Link href={href}>{card.title}</Link>
         </h3>
         {sub && <p className="tile-sub">{sub}</p>}
-        <p className="tile-price tnum">
+        <p className="tile-price tnum" style={{ '--chars': formatCLP(card.price_clp).length } as React.CSSProperties}>
           <span className="visually-hidden">Precio: </span>
           {formatCLP(card.price_clp)}
         </p>
