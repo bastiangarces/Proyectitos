@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Credenciales y configuración local: nunca al repo
+.env
+.env.*
+!.env.example
+
+# Datos del modo local (cartas e imágenes subidas)
+data/
+
+# Artefactos de pruebas
+test-results/
+screenshots/
